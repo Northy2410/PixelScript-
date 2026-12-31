@@ -59,10 +59,9 @@ jobs:
         shell: bash
         run: |
           python -m pytest -q
-          python -m py_compile PixelScript.py pixelscript_markdown.py
+          python -m py_compile PixelScript.py pixelscript_markdown.py pixelscript_ai.py
 
-      # The app expects Icon.png and logo.png next to the code. Yours may be in an
-      # assets/ folder with different capitalisation, so find them and copy them.
+      # The app expects Icon.png, logo.png, and ev.png next to the code.
       - name: Put assets where the app expects them
         shell: bash
         run: |
@@ -86,6 +85,7 @@ jobs:
           }
           place icon.png Icon.png all
           place logo.png logo.png all
+          place ev.png ev.png all
           place icon.ico Icon.ico windows
 
       - name: Build app with PyInstaller
@@ -96,6 +96,7 @@ jobs:
           pyinstaller --noconfirm --onefile --windowed --name PixelScript $ICON_ARG \
             --add-data "Icon.png${{ matrix.data_sep }}." \
             --add-data "logo.png${{ matrix.data_sep }}." \
+            --add-data "ev.png${{ matrix.data_sep }}." \
             PixelScript.py
 
       # Packed into a .tar so file permissions survive being passed between jobs
