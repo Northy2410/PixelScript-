@@ -5,7 +5,7 @@
 !define MUI_WELCOMEFINISHPAGE_BITMAP "inslogo.bmp"
 
 Outfile "PixelScript+ Setup.exe"
-Name "PixelScript+ V2.0"
+Name "PixelScript+ V2.1"
 InstallDir "$PROGRAMFILES\PixelScript+"
 RequestExecutionLevel admin
 
